@@ -1,0 +1,11 @@
+.DS_Store
+*.pdf
+dist-newstyle/
+dist/
+.stack-work/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.exe
+test-summary.txt

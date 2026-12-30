@@ -1,0 +1,22 @@
+cabal-version: 2.4
+name: paper2023
+version: 0.1.0.0
+build-type: Simple
+synopsis: Cryptic Clue Solving practice tests
+extra-source-files: thesaurus.txt, spec.pdf, README.md
+
+flag partiv
+  description: Include optional hidden word tests
+  default: False
+  manual: True
+
+test-suite solver-tests
+  type: exitcode-stdio-1.0
+  main-is: tests.hs
+  hs-source-dirs: test, .
+  other-modules: Solver, Types, Examples, Clues, WordData, Runner
+  build-depends: base >= 4.12 && < 5, containers, text
+  default-language: Haskell2010
+  ghc-options: -threaded -fno-omit-yields
+  if flag(partiv)
+    cpp-options: -DTEST_PART_IV

@@ -1,0 +1,13 @@
+cabal-version: 2.4
+name:          paper2014
+version:       0.1.0.0
+build-type:    Simple
+extra-source-files: 2014.hs
+
+test-suite tests
+  type:             exitcode-stdio-1.0
+  main-is:          tests.hs
+  other-modules:    Solution
+  build-depends:    base >= 4.12 && < 5
+  default-language: Haskell2010
+  ghc-options:      -fno-omit-yields

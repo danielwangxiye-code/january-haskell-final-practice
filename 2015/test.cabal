@@ -1,0 +1,24 @@
+cabal-version:      3.0
+name:               test
+version:            0.1.0.0
+synopsis:           Functions, Procedures and Memoisation
+build-type:         Simple
+
+library
+    exposed-modules:  Memoise
+    hs-source-dirs:   src
+    build-depends:    base >= 4.14 && < 5
+    ghc-options:      -Wall -Wno-name-shadowing -Wno-unused-local-binds -Wno-unused-matches
+    default-language: Haskell2010
+
+test-suite memoise-test
+    default-language: Haskell2010
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          tests.hs
+    ghc-options:      -Wall
+    build-depends:
+        base >= 4.14 && < 5,
+        test,
+        hspec >= 2.7,
+        QuickCheck >= 2.14

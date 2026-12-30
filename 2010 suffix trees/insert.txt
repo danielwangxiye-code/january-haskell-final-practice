@@ -1,0 +1,14 @@
+insert :: (String, Int) -> SuffixTree -> SuffixTree
+insert (str, num)
+  = insert' str 
+    where
+      insert' suffix (Node []) = Node [(suffix, Leaf num)]
+      insert' suffix (Leaf number) = Node [("", Leaf number),(suffix, Leaf num)]
+      insert' suffix (Node list)
+        | parse == [] = Node ([(suffix, Leaf num)] ++ list)
+        | remaining2 == [] = Node ([(common, insert' remaining1 tree)] ++ noCommon)
+        | otherwise = Node ([(common, Node ([(remaining1, Leaf num), (remaining2, tree)]))] ++ noCommon)
+          where
+            parse = [ (r1, r2, tree, common) | (subStr, tree) <- list, let (common, r1, r2) = partition suffix subStr, common /= []]
+            (remaining1, remaining2, tree, common) = head parse
+            noCommon = [ (subStr, tree) | (subStr, tree) <- list, let (common, r1, r2) = partition suffix subStr, common == []]
